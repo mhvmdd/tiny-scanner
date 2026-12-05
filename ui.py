@@ -1,6 +1,6 @@
 import sys
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 from scanner import Scanner
 from input_reader import InputReader
 from output_writer import write_tokens
@@ -10,15 +10,14 @@ from errors import (
     scan_text,
     fix_case,
 )
+from parser_ui import TinyParserUI
 
 
-class TinyScannerUI:
-    def __init__(self, root):
-        self.root = root
-        self.root.title("Tiny Scanner")
-        self.root.geometry("700x550")
+class TinyScannerUI(tk.Frame):
+    def __init__(self, parent):
+        super().__init__(parent)
 
-        top = tk.Frame(root)
+        top = tk.Frame(self)
         top.pack(fill=tk.X)
 
         tk.Button(top, text="Open", command=self.open_file).pack(side=tk.LEFT, padx=2, pady=2)
@@ -26,12 +25,12 @@ class TinyScannerUI:
         tk.Button(top, text="Clear", command=self.clear).pack(side=tk.LEFT, padx=2, pady=2)
         tk.Button(top, text="Save Tokens", command=self.save_tokens).pack(side=tk.LEFT, padx=2, pady=2)
 
-        tk.Label(root, text="Source Code:").pack(anchor=tk.W, padx=5)
-        self.code = tk.Text(root, height=18)
+        tk.Label(self, text="Source Code:").pack(anchor=tk.W, padx=5)
+        self.code = tk.Text(self, height=18)
         self.code.pack(fill=tk.BOTH, expand=True, padx=5)
 
-        tk.Label(root, text="Tokens:").pack(anchor=tk.W, padx=5)
-        self.tokens = tk.Text(root, height=12)
+        tk.Label(self, text="Tokens:").pack(anchor=tk.W, padx=5)
+        self.tokens = tk.Text(self, height=12)
         self.tokens.pack(fill=tk.BOTH, expand=True, padx=5)
 
         self.tokens_list = []
@@ -119,7 +118,23 @@ class TinyScannerUI:
         self.tokens_list = []
 
 
+class TinyApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("TINY Scanner & Parser")
+        self.root.geometry("900x650")
+
+        self.notebook = ttk.Notebook(root)
+        self.notebook.pack(fill=tk.BOTH, expand=True)
+
+        self.parser_tab = TinyParserUI(self.notebook)
+        self.scanner_tab = TinyScannerUI(self.notebook)
+
+        self.notebook.add(self.parser_tab, text="Parser")
+        self.notebook.add(self.scanner_tab, text="Scanner")
+
+
 if __name__ == "__main__":
     root = tk.Tk()
-    app = TinyScannerUI(root)
+    app = TinyApp(root)
     root.mainloop()
