@@ -70,14 +70,7 @@ class CanvasControls:
 
         #Keyboard Shortcut
         self.canvas.bind("<KeyPress>", self.handle_keyboard)
-        self.canvas.bind("<Button-1>", self.start_pan)
         self.canvas.after_idle(self.canvas.focus_set)
-
-        #Arrows
-        self.canvas.bind("<Left>", lambda e: self.canvas.xview_scroll(3, "units"))
-        self.canvas.bind("<Right>", lambda e: self.canvas.xview_scroll(-3, "units"))
-        self.canvas.bind("<Up>", lambda e: self.canvas.yview_scroll(3, "units"))
-        self.canvas.bind("<Down>", lambda e: self.canvas.yview_scroll(-3, "units"))
 
         self.canvas.focus_set()
 
