@@ -1,7 +1,7 @@
 
 from typing import List, Optional
 
-from tokens import Token, TokenType
+from scanner.tokens import Token, TokenType
 
 
 # =================================

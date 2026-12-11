@@ -1,9 +1,4 @@
 read x;
-write y;
-if x = 1 then
-  y := x
-end;
-repeat
-  x := x + 1
-until x
-
+if x < 10 then
+  x := x + 4
+end
