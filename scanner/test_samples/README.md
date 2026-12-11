@@ -28,4 +28,4 @@ the message are checked.
 
 1. Add `NAME.tiny`.
 2. Add either `NAME_expected.txt` or `NAME_error.txt` (exactly one).
-3. Run `python run_tests.py --sample NAME`.
+3. Run `python scanner/run_tests.py` from the repository root.

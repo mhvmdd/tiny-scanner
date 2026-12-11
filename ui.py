@@ -1,16 +1,14 @@
-import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-from scanner import Scanner
-from input_reader import InputReader
-from output_writer import write_tokens
-from errors import (
+
+from parser.parser_ui import TinyParserUI
+from scanner import Scanner, InputReader, write_tokens
+from scanner.errors import (
     ScannerError,
     check_source,
     scan_text,
     fix_case,
 )
-from parser_ui import TinyParserUI
 
 
 class TinyScannerUI(tk.Frame):

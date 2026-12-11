@@ -1,4 +1,4 @@
-from tokens import Token
+from .tokens import Token
 
 def write_tokens(tokens: list[Token],
                  filename: str = "tokens_output.txt",error: str | None = None) -> None:

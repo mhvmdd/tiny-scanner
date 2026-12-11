@@ -1,5 +1,5 @@
-from char_classes import CharClass, State, DFA_TRANSITIONS, get_char_class
-from tokens import Token, TokenType, RESERVED_WORDS, SPECIAL_SYMBOLS
+from .char_classes import CharClass, State, DFA_TRANSITIONS, get_char_class
+from .tokens import Token, TokenType, RESERVED_WORDS, SPECIAL_SYMBOLS
 
 
 class Scanner:

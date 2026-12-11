@@ -3,9 +3,8 @@ import tempfile
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from errors import check_source, fix_case
-from input_reader import InputReader
-from scanner import Scanner
+from scanner import InputReader, Scanner
+from scanner.errors import check_source, fix_case
 
 
 class TinyParserUI(tk.Frame):

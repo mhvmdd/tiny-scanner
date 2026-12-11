@@ -185,7 +185,7 @@ def fix_case(tokens):
     lower-cased text is a reserved word is turned into that keyword here.
     The text is kept exactly as the user typed it.
     """
-    from tokens import RESERVED_WORDS, TokenType
+    from .tokens import RESERVED_WORDS, TokenType
     for t in tokens:
         if t.type == TokenType.IDENTIFIER:
             kw = RESERVED_WORDS.get(str(t.value).lower())
@@ -202,8 +202,8 @@ def scan_text(text):
     """
     import os
     import tempfile
-    from input_reader import InputReader
-    from scanner import Scanner
+    from .input_reader import InputReader
+    from .scanner import Scanner
 
     fd, path = tempfile.mkstemp(suffix=".tiny")
     try:
