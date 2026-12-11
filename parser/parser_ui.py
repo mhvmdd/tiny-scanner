@@ -3,7 +3,8 @@ import tempfile
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from scanner import InputReader, Scanner
+from scanner.input_reader import InputReader
+from scanner.scanner import Scanner
 from scanner.errors import check_source, fix_case
 
 

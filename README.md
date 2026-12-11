@@ -135,7 +135,6 @@ tiny-scanner/
 ├── ui.py                   # GUI (Scanner + Parser tabs)
 ├── README.md
 ├── scanner/                # Scanner internals + tests
-│   ├── __init__.py         # Public API
 │   ├── scanner.py          # Scanner
 │   ├── input_reader.py     # Input reader
 │   ├── output_writer.py    # Token output writer
@@ -146,7 +145,6 @@ tiny-scanner/
 │   ├── test_samples/       # Sample programs + expected results
 │   └── snapshots/          # GUI screenshots
 └── parser/                 # Parser internals + parser tab
-    ├── __init__.py         # Public API
     ├── ast_nodes.py        # AST node classes
     ├── token_stream.py     # TokenStream helper
     ├── parser_ui.py        # Parser tab

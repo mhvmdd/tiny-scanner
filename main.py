@@ -1,5 +1,7 @@
 import sys
-from scanner import Scanner, InputReader, write_tokens
+from scanner.scanner import Scanner
+from scanner.input_reader import InputReader
+from scanner.output_writer import write_tokens
 from scanner.errors import (
     ScannerError,
     InvalidCharError,

@@ -2,7 +2,9 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from parser.parser_ui import TinyParserUI
-from scanner import Scanner, InputReader, write_tokens
+from scanner.scanner import Scanner
+from scanner.input_reader import InputReader
+from scanner.output_writer import write_tokens
 from scanner.errors import (
     ScannerError,
     check_source,
