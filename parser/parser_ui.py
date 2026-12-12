@@ -3,9 +3,11 @@ import tempfile
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
+from parser.parser import Parser
+from parser.token_stream import TokenStream
+from scanner.errors import ScannerError, check_source, fix_case
 from scanner.input_reader import InputReader
 from scanner.scanner import Scanner
-from scanner.errors import check_source, fix_case
 
 
 class TinyParserUI(tk.Frame):
@@ -172,7 +174,10 @@ class TinyParserUI(tk.Frame):
     def run_action(self):
         text = self.input_text.get("1.0", "end-1c")
         if not text.strip():
-            self._handle_error("Input is empty. Paste input or load a file first.")
+            self._handle_error(
+                "Input is empty. Paste input or load a file first.",
+                title="Input Error",
+            )
             return
 
         if self.mode_var.get() == self.MODE_TOKEN_LIST:
@@ -183,6 +188,8 @@ class TinyParserUI(tk.Frame):
     def parse_token_list(self, text):
         try:
             tokens = self._parse_token_text(text)
+            if not tokens:
+                raise ValueError("No tokens found in input.")
             self.tokens_list = tokens
             ast_root = self._parse_tokens(tokens)
         except Exception as e:
@@ -194,6 +201,8 @@ class TinyParserUI(tk.Frame):
     def scan_and_parse(self, text):
         try:
             tokens = self._scan_source(text)
+            if not tokens:
+                raise ValueError("No tokens found in input.")
             self.tokens_list = tokens
             ast_root = self._parse_tokens(tokens)
         except Exception as e:
@@ -232,12 +241,10 @@ class TinyParserUI(tk.Frame):
                 os.remove(tmp_path)
 
     def _parse_token_text(self, text):
-        # TODO replace with token_stream.py call returning list[Token].
-        raise NotImplementedError("token_stream.py is not integrated yet.")
+        return TokenStream.from_text(text).tokens
 
     def _parse_tokens(self, tokens):
-        # TODO replace with Parser(tokens).parse() returning ASTNode.
-        raise NotImplementedError("parser.py is not integrated yet.")
+        return Parser(tokens).parse()
 
     def _render_tree(self, ast_root):
         self.clear_tree()
@@ -249,8 +256,20 @@ class TinyParserUI(tk.Frame):
         self.set_status("accepted")
         self._render_tree(ast_root)
 
-    def _handle_error(self, err, title="Parser Error"):
-        # TODO add the integration
+    def _handle_error(self, err, title=None):
         self.clear_tree()
-        self.set_status("rejected", str(err))
-        messagebox.showerror(title, str(err))
+        msg = str(err)
+
+        if title is None:
+            if isinstance(err, ScannerError):
+                title = "Scanner Error"
+            elif isinstance(err, SyntaxError):
+                title = "Syntax Error"
+            elif isinstance(err, ValueError):
+                title = "Input / Token Error"
+            else:
+                title = "Parser Error"
+
+        self.set_status("rejected", msg)
+        # TODO replace with parser_errors.py error dialog once pushed.
+        messagebox.showerror(title, msg)
